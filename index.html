@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Procedural Terrain Forge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Procedural Terrain Forge</h1>
+      <p>Deterministic multi-octave terrain synthesis with biome palettes and contour overlays.</p>
+    </header>
+
+    <section class="controls">
+      <label>Seed<input id="seed" type="number" value="20250117" /></label>
+      <label>Scale<input id="scale" type="range" min="0.002" max="0.02" step="0.001" value="0.007" /></label>
+      <label>Octaves<input id="octaves" type="range" min="1" max="8" step="1" value="5" /></label>
+      <label>Roughness<input id="rough" type="range" min="0.3" max="0.85" step="0.01" value="0.54" /></label>
+      <label>Water Level<input id="water" type="range" min="0.05" max="0.7" step="0.01" value="0.34" /></label>
+      <label>
+        Palette
+        <select id="palette">
+          <option value="earth">Earth</option>
+          <option value="mars">Mars</option>
+          <option value="ice">Ice</option>
+        </select>
+      </label>
+      <label><input id="contours" type="checkbox" checked />Contours</label>
+      <button id="randomSeed">Random Seed</button>
+      <button id="generate">Generate</button>
+      <span id="status"></span>
+    </section>
+
+    <canvas id="terrain" width="1120" height="620"></canvas>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
